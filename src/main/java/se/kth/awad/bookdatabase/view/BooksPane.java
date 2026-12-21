@@ -151,7 +151,14 @@ public class BooksPane extends VBox {
             public void handle(ActionEvent event) {
                 SearchMode mode = searchModeBox.getValue();
                 if(mode == SearchMode.Rating) {
-                    double searchFor = Double.parseDouble(searchField.getText().trim());
+                    String ratingText = searchField.getText() == null ? "" : searchField.getText().trim();
+                    double searchFor;
+                    try {
+                        searchFor = Double.parseDouble(ratingText);
+                    } catch (NumberFormatException e) {
+                        showAlertAndWait("Enter a valid rating!", Alert.AlertType.WARNING);
+                        return;
+                    }
                     controller.onSearchSelected(String.valueOf(searchFor), mode);
                     searchField.setPromptText("Search for...");
                 } else {
